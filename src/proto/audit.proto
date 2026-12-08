@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package audit;
+
+import "google/protobuf/timestamp.proto";
+
+enum AuditLogAction {
+  AUDIT_LOG_ACTION_UNSPECIFIED = 0;
+  AUDIT_LOG_ACTION_USER_CREATED = 1;
+}
+
+enum AuditLogEntityType {
+  AUDIT_LOG_ENTITY_TYPE_UNSPECIFIED = 0;
+  AUDIT_LOG_ENTITY_TYPE_USER = 1;
+}
+
+service AuditService {
+  rpc Log (LogRequest) returns (LogResponse);
+}
+
+message LogRequest {
+  AuditLogAction action = 1;
+  AuditLogEntityType entity_type = 2;
+  string entity_id = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+message LogResponse {
+  string id = 1;
+}
