@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { appConfig, dbConfig, grpcConfig } from './configuration/configs';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -9,6 +10,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
       load: [appConfig, grpcConfig, dbConfig],
     }),
     SequelizeModule.forRootAsync(dbConfig.asProvider()),
+    AuditLogsModule,
   ],
 })
 export class AppModule {}
