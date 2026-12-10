@@ -12,21 +12,9 @@ async function bootstrap() {
   const { port: httpPort } = app.get<ConfigType<typeof appConfig>>(
     appConfig.KEY,
   );
-  const { port: grpcPort } = app.get<ConfigType<typeof grpcConfig>>(
-    grpcConfig.KEY,
-  );
-
-  app.connectMicroservice(
-    {
-      transport: Transport.GRPC,
-      options: {
-        package: 'audit',
-        protoPath: join(__dirname, 'proto/audit.proto'),
-        url: `0.0.0.0:${grpcPort}`,
-      },
-    },
-    { inheritAppConfig: true },
-  );
+  const { host: grpcHost, port: grpcPort } = app.get<
+    ConfigType<typeof grpcConfig>
+  >(grpcConfig.KEY);
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -38,6 +26,16 @@ async function bootstrap() {
       },
     }),
   );
+
+  app.connectMicroservice({
+    transport: Transport.GRPC,
+    options: {
+      package: 'audit',
+      protoPath: join(__dirname, 'proto/audit.proto'),
+      url: `${grpcHost}:${grpcPort}`,
+      loader: { enums: String, longs: String, defaults: true },
+    },
+  });
 
   await app.startAllMicroservices();
   await app.listen(httpPort);

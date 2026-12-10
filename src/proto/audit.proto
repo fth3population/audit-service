@@ -2,11 +2,13 @@ syntax = "proto3";
 
 package audit;
 
-import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
 
 enum AuditLogAction {
   AUDIT_LOG_ACTION_UNSPECIFIED = 0;
   AUDIT_LOG_ACTION_USER_CREATED = 1;
+  AUDIT_LOG_ACTION_USER_UPDATED = 2;
+  AUDIT_LOG_ACTION_USER_DELETED = 3;
 }
 
 enum AuditLogEntityType {
@@ -15,16 +17,13 @@ enum AuditLogEntityType {
 }
 
 service AuditService {
-  rpc Log (LogRequest) returns (LogResponse);
+  rpc CreateLog (LogRequest) returns (google.protobuf.Empty);
+  rpc Ping (google.protobuf.Empty) returns (google.protobuf.Empty);
 }
 
 message LogRequest {
   AuditLogAction action = 1;
   AuditLogEntityType entity_type = 2;
   string entity_id = 3;
-  google.protobuf.Timestamp timestamp = 4;
-}
-
-message LogResponse {
-  string id = 1;
+  string timestamp = 4;
 }
