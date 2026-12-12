@@ -5,9 +5,11 @@ import { ConfigType } from '@nestjs/config';
 import { appConfig, grpcConfig } from './configuration/configs';
 import { Transport } from '@nestjs/microservices';
 import { ValidationPipe } from '@nestjs/common';
+import { Logger } from 'nestjs-pino';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  app.useLogger(app.get(Logger));
 
   const { port: httpPort } = app.get<ConfigType<typeof appConfig>>(
     appConfig.KEY,

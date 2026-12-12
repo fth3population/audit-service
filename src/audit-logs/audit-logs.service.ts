@@ -13,9 +13,9 @@ export class AuditLogsService {
   constructor(private readonly auditLogsProvider: AuditLogsProvider) {}
 
   async createLog(createLogDto: CreateLogDto): Promise<void> {
-    try {
-      const { requestId } = createLogDto;
+    const { requestId, entityType, entityId } = createLogDto;
 
+    try {
       if (!requestId || !isUUID(requestId)) {
         throw new InvalidArgumentException(
           'x-request-id metadata must be a valid UUID',
@@ -25,11 +25,13 @@ export class AuditLogsService {
       await this.auditLogsProvider.createOne(createLogDto);
 
       this.logger.log(
-        `Successfully created log for entityType: ${createLogDto.entityType} and entityId: ${createLogDto.entityId}, requestId: ${createLogDto.requestId}`,
+        { correlationId: requestId },
+        `Successfully created audit log for entityType: ${entityType} and entityId: ${entityId}`,
       );
     } catch (error) {
       this.logger.error(
-        `An error occurred while trying to create log: ${error.message}, requestId: ${createLogDto.requestId}`,
+        { correlationId: requestId },
+        `An error occurred while trying to create log: ${error.message}`,
       );
       throw error;
     }
