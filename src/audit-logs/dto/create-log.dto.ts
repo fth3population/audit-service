@@ -6,8 +6,9 @@ import {
   IsString,
   MaxLength,
 } from 'class-validator';
-import { AuditLogAction, AuditLogEntityType } from '../interfaces/enums';
 import { Transform, Type } from 'class-transformer';
+import { AuditLogAction } from '../enums/audit-log-action.enum';
+import { AuditLogEntityType } from '../enums/audit-log-entity-type.enum';
 
 export class CreateLogReqDto {
   @Transform(({ value }) =>

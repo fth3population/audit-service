@@ -28,7 +28,10 @@ export class AuthGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest<Request>();
-    return this.matches(request.headers['x-api-key'], this.httpConfigToken.apiKey);
+    return this.matches(
+      request.headers['x-api-key'],
+      this.httpConfigToken.apiKey,
+    );
   }
 
   private matches(received: unknown, expected: string): boolean {

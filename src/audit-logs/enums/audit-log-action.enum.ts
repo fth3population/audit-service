@@ -5,7 +5,3 @@ export enum AuditLogAction {
   UserViewed = 'user_viewed',
   UsersSearched = 'users_searched',
 }
-
-export enum AuditLogEntityType {
-  User = 1,
-}

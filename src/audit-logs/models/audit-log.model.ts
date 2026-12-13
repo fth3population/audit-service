@@ -12,7 +12,8 @@ import {
   InferAttributes,
   InferCreationAttributes,
 } from 'sequelize';
-import { AuditLogAction, AuditLogEntityType } from '../interfaces/enums';
+import { AuditLogAction } from '../enums/audit-log-action.enum';
+import { AuditLogEntityType } from '../enums/audit-log-entity-type.enum';
 
 @Table({ tableName: 'audit_logs', underscored: true })
 export class AuditLog

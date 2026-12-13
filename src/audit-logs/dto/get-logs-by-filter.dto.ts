@@ -1,14 +1,13 @@
 import { IsDate, IsEnum, IsInt, IsOptional, Max, Min } from 'class-validator';
-import { AuditLogAction, AuditLogEntityType } from '../interfaces/enums';
 import { Expose } from 'class-transformer';
+import { AuditLogEntityType } from '../enums/audit-log-entity-type.enum';
+import { AuditLogAction } from '../enums/audit-log-action.enum';
 
 export class GetLogsByFilterReqDto {
-  @IsOptional()
   @IsInt()
   @Min(1)
   page: number;
 
-  @IsOptional()
   @IsInt()
   @Min(1)
   @Max(100)

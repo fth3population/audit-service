@@ -1,4 +1,5 @@
-import { AuditLogAction, AuditLogEntityType } from './interfaces/enums';
+import { AuditLogAction } from './enums/audit-log-action.enum';
+import { AuditLogEntityType } from './enums/audit-log-entity-type.enum';
 
 export const ACTION_MAP: Record<string, AuditLogAction> = {
   AUDIT_LOG_ACTION_USER_CREATED: AuditLogAction.UserCreated,

@@ -1,6 +1,6 @@
 import { Controller, UseFilters, UseGuards, UsePipes } from '@nestjs/common';
 import { AuditLogsService } from './audit-logs.service';
-import { GrpcMethod } from '@nestjs/microservices';
+import { Ctx, GrpcMethod, Payload } from '@nestjs/microservices';
 import { CreateLogReqDto } from './dto/create-log.dto';
 import { Metadata } from '@grpc/grpc-js';
 import { GrpcValidationPipe } from '../shared/pipes/grpc-validation.pipe';
@@ -21,8 +21,8 @@ export class AuditLogsRpcController {
 
   @GrpcMethod('AuditService', 'CreateLog')
   async createLog(
-    createLogReqDto: CreateLogReqDto,
-    meta: Metadata,
+    @Payload() createLogReqDto: CreateLogReqDto,
+    @Ctx() meta: Metadata,
   ): Promise<void> {
     const requestId = meta.get('x-request-id')[0]?.toString();
     return this.auditLogsService.createLog({ ...createLogReqDto, requestId });

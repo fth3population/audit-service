@@ -1,4 +1,5 @@
-import { AuditLogAction, AuditLogEntityType } from './enums';
+import { AuditLogAction } from '../enums/audit-log-action.enum';
+import { AuditLogEntityType } from '../enums/audit-log-entity-type.enum';
 
 export interface IAuditLog {
   id: string;
