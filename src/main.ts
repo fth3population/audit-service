@@ -5,7 +5,7 @@ import { ConfigType } from '@nestjs/config';
 import { appConfig, grpcConfig } from './configuration/configs';
 import { Transport } from '@nestjs/microservices';
 import { ValidationPipe } from '@nestjs/common';
-import { Logger } from 'nestjs-pino';
+import { Logger, registerMicroserviceLogging } from 'nestjs-pino';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
@@ -29,7 +29,8 @@ async function bootstrap() {
     }),
   );
 
-  app.connectMicroservice({
+  const grpc = app.connectMicroservice(
+    {
     transport: Transport.GRPC,
     options: {
       package: 'audit',
@@ -37,7 +38,8 @@ async function bootstrap() {
       url: `${grpcHost}:${grpcPort}`,
       loader: { enums: String, longs: String, defaults: true },
     },
-  });
+  }, {deferInitialization: true});
+  registerMicroserviceLogging(grpc);
 
   await app.startAllMicroservices();
   await app.listen(httpPort);

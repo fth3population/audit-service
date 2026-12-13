@@ -11,7 +11,15 @@ import { AuditLogsModule } from './audit-logs/audit-logs.module';
       isGlobal: true,
       load: [appConfig, grpcConfig, dbConfig],
     }),
-    LoggerModule.forRoot({ forRoutes: [] }),
+    LoggerModule.forRoot({
+      pinoHttp: {
+        serializers: {
+          req: (req) => ({ method: req.method, url: req.url }),
+          res: (res) => ({ statusCode: res.statusCode }),
+        },
+      },
+      microservice: true,
+    }),
     SequelizeModule.forRootAsync(dbConfig.asProvider()),
     AuditLogsModule,
   ],
