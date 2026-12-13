@@ -31,14 +31,16 @@ async function bootstrap() {
 
   const grpc = app.connectMicroservice(
     {
-    transport: Transport.GRPC,
-    options: {
-      package: 'audit',
-      protoPath: join(__dirname, 'proto/audit.proto'),
-      url: `${grpcHost}:${grpcPort}`,
-      loader: { enums: String, longs: String, defaults: true },
+      transport: Transport.GRPC,
+      options: {
+        package: 'audit',
+        protoPath: join(__dirname, 'proto/audit.proto'),
+        url: `${grpcHost}:${grpcPort}`,
+        loader: { enums: String, longs: String, defaults: true },
+      },
     },
-  }, {deferInitialization: true});
+    { deferInitialization: true },
+  );
   registerMicroserviceLogging(grpc);
 
   await app.startAllMicroservices();
